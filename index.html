@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Bannerbear Clone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #ffd700;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffd700;
+      padding: 10px 40px;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-left img {
+      height: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin-left: 30px;
+      gap: 20px;
+      font-weight: 600;
+    }
+
+    .nav-links li {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-links li:hover {
+      background-color: #ffd700;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 250px;
+      z-index: 1000;
+    }
+
+    .dropdown li {
+      padding: 8px 15px;
+      white-space: nowrap;
+    }
+
+    .dropdown li:hover {
+      background-color: #f5f5f5;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .bold {
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .signin-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 60px;
+      background-color: #ffd700;
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .hero-text h1 {
+      font-size: 65.6px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 20px;
+    }
+
+    .hero-text p {
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .hero-image {
+      max-width: 45%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Code block (same size as image div) */
+    .code-block {
+      background-color: #383a59;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 16px;
+      margin-top: 20px;
+      white-space: pre-line;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .code-block .const { color: #8BE9FD; }
+    .code-block .await { color: #FF79C6; }
+    .code-block .yellow { color: #F1FA8C; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text, .hero-image {
+        max-width: 100%;
+      }
+      .hero-image {
+        align-items: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <img src="https://www.bannerbear.com/images/bannerbear_logo.svg" alt="Logo">
+      <ul class="nav-links">
+        <li>Product
+          <ul class="dropdown">
+            <li class="bold">APIs</li>
+            <li>Image Generation API</li>
+            <li>Multi Image API</li>
+            <li>Video Generation API</li>
+            <li>PDF Generation API</li>
+            <li class="bold">Integrations</li>
+            <li>Airtable</li>
+            <li>Zapier</li>
+            <li>Make</li>
+            <li>Forms</li>
+            <li>URLs</li>
+            <li>WordPress</li>
+            <li class="bold">Solutions</li>
+            <li>Automate Your Marketing</li>
+            <li>Scale Your Marketing</li>
+          </ul>
+        </li>
+        <li>Demos
+          <ul class="dropdown">
+            <li class="bold">Interactive</li>
+            <li>Interactive Demos</li>
+            <li>Multi Image Demo</li>
+            <li>AI Face Detect Demo</li>
+            <li>Twitter to Instagram Tool</li>
+            <li>Real Estate Generator</li>
+            <li>Github Social Generator</li>
+            <li>Open Graph Generator</li>
+            <li>Smart Crop Demo</li>
+            <li class="bold">Free Generators</li>
+            <li>Online Certificate Maker</li>
+            <li>Online Wedding Invite</li>
+            <li>Online ID Card Maker</li>
+            <li>Online Photo Collage</li>
+            <li>Online Invoice Maker</li>
+          </ul>
+        </li>
+        <li>Resources
+          <ul class="dropdown">
+            <li class="bold">Nocode</li>
+            <li>Tutorials</li>
+            <li class="bold">Developers</li>
+            <li>API Quick Start</li>
+            <li>API Reference</li>
+            <li class="bold">More Resources</li>
+            <li>Bannerbear Blog</li>
+            <li>Bannerbear eBooks</li>
+            <li>Startup Journey</li>
+            <li>Template Library</li>
+            <li>Knowledge Base</li>
+            <li>Customer Support</li>
+            <li>Newsletter</li>
+          </ul>
+        </li>
+        <li>Pricing</li>
+      </ul>
+    </div>
+    <button class="signin-btn">Sign In</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Automate<br>& Scale your<br>Marketing</h1>
+      <p>Bannerbear helps you auto-generate<br>
+         social media visuals, ecommerce banners<br>
+         and more with our API and integrations</p>
+    </div>
+    <div class="hero-image">
+      <img id="slider" src="https://www.bannerbear.com/images/home_slide_1.jpg" alt="Bannerbear Demo">
+      <div class="code-block">
+        <span class="const">const</span> image <span class="await">= await</span> bb.create_image(TEMPLATE_ID, {<br>
+          <span class="yellow">"modifications"</span>: [<br>
+            {<br>
+              <span class="yellow">"name"</span>: <span class="yellow">"title"</span>,<br>
+              <span class="yellow">"text"</span>: MY_TITLE,<br>
+            }<br>
+          ]<br>
+        });
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Simple image slider
+    const images = [
+      "https://www.bannerbear.com/images/home_slide_1.jpg",
+      "https://www.bannerbear.com/images/home_slide_2.jpg",
+      "https://www.bannerbear.com/images/home_slide_3.jpg"
+    ];
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % images.length;
+      document.getElementById("slider").src = images[i];
+    }, 3000);
+  </script>
+
+</body>
+</html>
